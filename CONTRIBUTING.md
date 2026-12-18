@@ -1,19 +1,17 @@
-# Contributing to OpenFront.io
+# Contributing to Voxa War
 
-First off, thank you for considering contributing to OpenFront.io! It's people like you that make OpenFront such a great game.
+First off, thank you for considering contributing to Voxa War! It's people like you that make Voxa War such a great game.
 
 We welcome contributions from everyone. By participating in this project, you agree to abide by our code of conduct and treat all community members with respect.
 
 ## Quick Links
 
-- **Game**: [https://openfront.io/](https://openfront.io/)
-- **Discord**: [Join the Development Discord](https://discord.gg/K9zernJB5z)
-- **Translations**: [Crowdin Project](https://crowdin.com/project/openfront-mls)
-- **Issues**: [GitHub Issues](https://github.com/openfrontio/OpenFrontIO/issues)
+- **Issues**: use the issue tracker of this repository.
+- **Translations**: translation files live in `resources/lang/`; see the Translations section below.
 
 ## Project Governance
 
-- The project maintainer ([evan](https://github.com/evanpelle)) has final authority on all code changes and design decisions.
+- The project maintainers have final authority on all code changes and design decisions.
 - All pull requests require maintainer approval before merging.
 - The maintainer reserves the right to reject contributions that don't align with the project's vision or quality standards.
 
@@ -32,10 +30,9 @@ To ensure code quality and project stability, we use a progressive contribution 
 
 Before writing any code:
 
-1. Request to join the development [Discord](https://discord.gg/K9zernJB5z).
-2. Find an issue labelled [`approved`](https://github.com/openfrontio/OpenFrontIO/issues?q=is%3Aissue%20state%3Aopen%20label%3Aapproved), or open a new issue and wait for it to be labelled `approved`.
-3. Comment on the issue asking to be assigned.
-4. Wait to be assigned before investing significant time.
+1. Find an issue labelled `approved` in this repository's issue tracker, or open a new issue and wait for it to be labelled `approved`.
+2. Comment on the issue asking to be assigned.
+3. Wait to be assigned before investing significant time.
 
 ### PRs Without an Approved Issue
 
@@ -63,8 +60,8 @@ Using AI tools is fine — but you **MUST** understand the code you are submitti
 1. **Fork the repository** on GitHub.
 2. **Clone your fork** locally:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/OpenFrontIO.git
-   cd OpenFrontIO
+   git clone https://github.com/YOUR_USERNAME/voxawar.git
+   cd voxawar
    ```
 3. **Install dependencies**:
 
@@ -157,7 +154,6 @@ Before submitting, ensure you have:
 - [ ] Processed text through `translateText()` and added strings to `en.json`.
 - [ ] Added/Updated tests in the `tests/` directory.
 - [ ] Verified that `npm test` passes.
-- [ ] Provided your Discord username in the PR description for communication.
 - [ ] Commented `/ready` once the PR is ready for review.
 
 ## Communication
@@ -168,21 +164,17 @@ Before submitting, ensure you have:
 
 ## Translations
 
-Translators are welcome! We use Crowdin for translations. To help translate OpenFront.io:
+Translators are welcome! To help translate Voxa War:
 
-1. Join the [Translation Discord](https://discord.gg/3zZzacjWFr).
-2. Visit our [Crowdin Project](https://crowdin.com/project/openfront-mls).
-3. Sign up or log in, then join the project.
-4. Select the language you want to translate. If your language isn't listed, click "Request New Language".
-5. Translate the strings.
+1. Edit or add a language file in `resources/lang/` (English in `en.json` is the source of truth and the fallback for missing keys).
+2. Keep translation keys identical to `en.json`; only the values change.
+3. Open a pull request with your changes.
 
 Each language carries a flag, set by the `svg` string in the `lang` section and
 matched to a file in `resources/flags/`. Where a language isn't tied to a single
 country, use a script or community icon rather than a national flag — for example
 `zh-hant` (the glyph 繁) for Traditional Chinese, alongside `catalonia`, `eo` and
 `toki_pona`.
-
-Feel free to ask questions in the translation Discord server!
 
 ## License
 
@@ -192,4 +184,4 @@ By contributing, you agree that your contributions will be licensed under the [G
 
 Remember that maintaining this project requires significant effort. The maintainer appreciates your contributions but must prioritize long-term project health and stability. Not all contributions will be accepted, and that's okay.
 
-Thank you for helping make OpenFront better!
+Thank you for helping make Voxa War better!

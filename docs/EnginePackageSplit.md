@@ -1,6 +1,6 @@
 # Implementation: single-PR package split for #1701
 
-Status: implemented (2026-10-05); see [As built](#as-built) for where it differs from the plan. Tracks [#1701](https://github.com/openfrontio/OpenFrontIO/issues/1701). The split landed; the codemod it used is [disabled](#the-codemod) until TypeScript 7.1 ships a compiler API again.
+Status: implemented (2026-10-05); see [As built](#as-built) for where it differs from the plan. Tracks #1701. The split landed; the codemod it used is [disabled](#the-codemod) until TypeScript 7.1 ships a compiler API again.
 
 One PR turns `src/core` into three npm workspace packages, `@openfront/engine-api`, `@openfront/engine` and `@openfront/shared`, with no behaviour change. It's built as ordered commits: the code changes first, each small enough to read, then one generated commit that only moves files. Analysis is against `main` at `89fe8a704`.
 
@@ -126,7 +126,7 @@ One script, `scripts/split-packages/run.ts`, built on the `typescript` compiler 
 > for that release**. To re-enable them: install `typescript@7.1.0-beta`, drop
 > the `@ts-nocheck` markers and the `assertCompilerApiAvailable()` guards, and
 > port the AST calls to the 7.1 API. See
-> [#4982](https://github.com/openfrontio/OpenFrontIO/issues/4982).
+> #4982.
 
 **Input: `moves.json`, one file per commit that uses it.**
 

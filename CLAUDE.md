@@ -30,7 +30,7 @@ While working, run `npm run test:changed` or the files you touched rather than t
 
 ## Architecture
 
-OpenFront.io is a real-time multiplayer territorial strategy game. There are four components:
+Voxa War is a real-time multiplayer territorial strategy game. There are four components:
 
 1. **The engine** — Deterministic game simulation, split into npm workspace packages under `packages/` (see below). Pure TypeScript with **no external dependencies** beyond zod. Must stay bit-identical on every client: use the seeded PRNG, and use `packages/engine-lib/src/DetMath.ts` instead of `Math.exp`/`log`/`pow`/`sin`/… or `**` with an exponent other than 2 (Oxlint enforces this). Runs in a Web Worker thread. All `packages/engine`, `packages/engine-api` and `packages/engine-lib` changes **must** include tests.
 2. **`src/client/`** — Rendering (custom WebGL2 renderer in `src/client/render/`), UI (Lit web components + Tailwind CSS 4), WebSocket communication.

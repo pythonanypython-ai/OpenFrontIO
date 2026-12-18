@@ -219,7 +219,7 @@ export class PlayerRow extends LitElement {
           class="h-2 w-full overflow-hidden rounded-full bg-white/[0.07]"
         >
           <div
-            class="h-full rounded-full bg-gradient-to-r from-malibu-blue/65 to-aquarius shadow-[0_0_10px_rgba(63,169,245,0.2)] w-(--width)"
+            class="h-full rounded-full bg-gradient-to-r from-malibu-blue/65 to-aquarius shadow-[0_0_10px_rgba(255,122,26,0.2)] w-(--width)"
             style="--width: ${width}%;"
           ></div>
         </div>

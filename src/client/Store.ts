@@ -1260,7 +1260,7 @@ export class StoreModal extends BaseModal {
       return html`<section
         data-featured-section="deal"
         data-featured-deal-hero
-        class="mx-3 mt-3 flex min-h-56 flex-row items-center gap-4 rounded-xl border border-aquarius/50 bg-gradient-to-br from-deep-navy via-deep-navy to-malibu-blue/50 p-4 shadow-[0_0_28px_rgba(63,169,245,0.25)] sm:min-h-72 sm:items-stretch"
+        class="mx-3 mt-3 flex min-h-56 flex-row items-center gap-4 rounded-xl border border-aquarius/50 bg-gradient-to-br from-deep-navy via-deep-navy to-malibu-blue/50 p-4 shadow-[0_0_28px_rgba(255,122,26,0.25)] sm:min-h-72 sm:items-stretch"
       >
         <div class="w-32 shrink-0 sm:w-52">${card}</div>
         <div
@@ -1294,7 +1294,7 @@ export class StoreModal extends BaseModal {
     }
     return html`<section
       data-store-flash
-      class="mx-3 mt-3 flex flex-col items-center gap-4 rounded-xl border border-aquarius/50 bg-gradient-to-br from-deep-navy via-deep-navy to-malibu-blue/50 p-4 shadow-[0_0_28px_rgba(63,169,245,0.25)] sm:flex-row sm:items-stretch"
+      class="mx-3 mt-3 flex flex-col items-center gap-4 rounded-xl border border-aquarius/50 bg-gradient-to-br from-deep-navy via-deep-navy to-malibu-blue/50 p-4 shadow-[0_0_28px_rgba(255,122,26,0.25)] sm:flex-row sm:items-stretch"
     >
       <div class="w-44 shrink-0 sm:w-52">${card}</div>
       <div

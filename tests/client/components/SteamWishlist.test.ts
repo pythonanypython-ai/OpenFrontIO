@@ -25,16 +25,13 @@ import "../../../src/client/components/SteamWishlistButton";
 import { gamePortal } from "../../../src/client/GamePortal";
 
 describe("steam-wishlist", () => {
-  it("gives the widget's iframe Steam's light color scheme on the dark page", async () => {
+  it("renders nothing: Voxa War has no Steam listing to promote", async () => {
     const el = document.createElement("steam-wishlist") as SteamWishlist;
     el.campaign = "test";
     document.body.appendChild(el);
     try {
       await el.updateComplete;
-      const iframe = el.querySelector("iframe");
-      expect(iframe).not.toBeNull();
-      // A scheme differing from the embedded page's paints a white backdrop.
-      expect(iframe!.style.colorScheme).toBe("light");
+      expect(el.querySelector("iframe, a")).toBeNull();
     } finally {
       el.remove();
     }

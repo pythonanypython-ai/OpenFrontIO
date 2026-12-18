@@ -101,7 +101,7 @@ You need a game record. Either:
 
 - make one with `scripts/replay/record-demo.mts`, which always replays on
   your checkout, or
-- save one from a real game: open `https://api.openfront.io/game/<id>` in
+- save one from a real game: open `https://<your-api-host>/game/<id>` in
   a browser and save the response (Cloudflare blocks scripts). A dev
   client tries any record, but one from an older build stops at the first
   hash mismatch if the core has changed since.

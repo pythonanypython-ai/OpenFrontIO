@@ -25,7 +25,7 @@ const SHORT_SCREEN_QUERY = "(max-height: 600px)";
 // Festive edge along the top: OpenFront blue into gold into charity red, the same
 // run as the match bar.
 const EDGE =
-  "h-[3px] w-full bg-[linear-gradient(90deg,#0084d1_0%,#ffd700_50%,#e5484d_100%)]";
+  "h-[3px] w-full bg-[linear-gradient(90deg,#ff7a1a_0%,#ffd700_50%,#e5484d_100%)]";
 // Navy panel with a soft gold glow behind the total and a faint red one at the Donate
 // end, so it reads as a special panel without leaving the OpenFront palette.
 const PANEL =
@@ -67,7 +67,7 @@ export function jingleJamBar(percent: number, thin = false): TemplateResult {
     } w-full rounded-full bg-white/10 overflow-hidden ring-1 ring-inset ring-white/5"
   >
     <div
-      class="h-full rounded-full bg-[linear-gradient(90deg,#0084d1,#3fa9f5_55%,#ffd700)] shadow-[0_0_10px_rgba(63,169,245,0.45)]"
+      class="h-full rounded-full bg-[linear-gradient(90deg,#ff7a1a,#ffb020_55%,#ffd700)] shadow-[0_0_10px_rgba(255,122,26,0.45)]"
       style="width:${percent.toFixed(1)}%"
     ></div>
   </div>`;

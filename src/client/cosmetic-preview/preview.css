@@ -7,7 +7,7 @@
 
 /* The game's own colours the card uses (src/client/styles.css). */
 @theme {
-  --color-aquarius: #3fa9f5;
+  --color-aquarius: #ffb020;
 }
 
 @source "../components/cosmetics/CosmeticRenderCanvas.ts";

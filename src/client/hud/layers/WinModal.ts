@@ -160,7 +160,7 @@ function loadFfaRatingPanel(): Promise<unknown> {
   return import("../../components/ffaRating/FfaRatingPanel");
 }
 
-// The glyphs proprietary/fonts/OpenFront.ttf has. A title with any other
+// The glyphs proprietary/fonts/VoxaWar.ttf has. A title with any other
 // character falls back to the UI font as a whole, never letter by letter.
 const DISPLAY_FONT_GLYPHS = /^[ !"$%&'()+,\-.0-9=?@A-Z[\]a-z]*$/;
 
@@ -173,7 +173,7 @@ function foldForDisplayFont(text: string): string {
     .replace(/[\u00A0\u202F]/g, " ");
 }
 
-// In OpenFront.ttf "!" and "?" are as tall as the capitals but sit lower, by
+// In VoxaWar.ttf "!" and "?" are as tall as the capitals but sit lower, by
 // 80 and 33 units of 1000, so each is raised by that much to line up. A
 // translate, not `top`: layout rounds `top` to whole pixels, the text is not.
 const RAISED_GLYPHS: Record<string, string> = {
@@ -978,55 +978,13 @@ export class WinModal extends LitElement implements Controller {
   }
 
   steamWishlist(): TemplateResult {
-    return html`
-      <div data-win-promo="steam" class="rounded-lg bg-white/6 p-3">
-        <h3 class="mb-2 text-base font-bold text-white">
-          ${translateText("steam_wishlist.buy_on_steam")}
-        </h3>
-        <div class="overflow-hidden rounded-sm">
-          <steam-wishlist
-            campaign="win_modal"
-            .active=${this.isVisible}
-          ></steam-wishlist>
-        </div>
-      </div>
-    `;
+    // Voxa War has no Steam listing yet; never promote another game's page.
+    return html`${nothing}`;
   }
 
   discordDisplay(): TemplateResult {
-    return html`
-      <div
-        data-win-promo="discord"
-        class="flex flex-wrap items-center gap-3 rounded-lg bg-white/6 p-3"
-      >
-        <span
-          class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#5865F2]"
-        >
-          <img
-            src=${assetUrl("images/DiscordLogo.svg")}
-            alt=""
-            width="22"
-            height="22"
-          />
-        </span>
-        <div class="flex min-w-0 flex-[1_1_14rem] flex-col">
-          <h3 class="m-0 text-sm font-bold text-white">
-            ${translateText("win_modal.join_discord")}
-          </h3>
-          <p class="m-0 text-xs text-white/70">
-            ${translateText("win_modal.discord_description")}
-          </p>
-        </div>
-        <a
-          href="https://discord.com/invite/openfront"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg bg-[#5865F2] px-4 text-sm font-bold uppercase tracking-widest text-white no-underline transition-colors hover:bg-[#4752C4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aquarius max-sm:basis-full"
-        >
-          ${translateText("win_modal.join_server")}
-        </a>
-      </div>
-    `;
+    // No official Voxa War community server exists yet; render no promo.
+    return html`${nothing}`;
   }
 
   // The game, as the end-screen card choice reads it.

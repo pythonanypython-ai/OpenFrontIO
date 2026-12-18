@@ -5,8 +5,8 @@
   Leaving a game reloads the game's frame; Poki can't follow an SDK through a
   reload, so the SDK stays here, inited once per session.
 
-  To upload: set GAME below (https://openfront.io for production,
-  https://poki.openfront.dev for staging), zip this one file as index.html,
+  To upload: set GAME below to your Voxa War deployment URL, zip this one
+  file as index.html,
   and upload the zip as a new version in Poki for Developers. The game's build
   doesn't include it.
 -->
@@ -14,7 +14,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>OpenFront</title>
+    <title>Voxa War</title>
     <style>
       html,
       body,
@@ -38,7 +38,7 @@
       allow="fullscreen; autoplay; clipboard-write; web-share"
     ></iframe>
     <script>
-      var GAME = "https://openfront.io";
+      var GAME = ""; // Set to your Voxa War deployment URL before upload.
 
       // Poki's params (site_id, poki_url, the gd* invite params) go on to the
       // game, which reads the invite params itself. pokiBridge tells it to use

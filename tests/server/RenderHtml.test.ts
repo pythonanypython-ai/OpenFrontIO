@@ -352,7 +352,7 @@ describe("RenderHtml environment-only render", () => {
       [
         "      window.BOOTSTRAP_CONFIG = {",
         '        gitCommit: "abc",',
-        "        assetManifest: {},",
+        `        assetManifest: ${JSON.stringify(bootstrapConfig(html).assetManifest)},`,
         '        cdnBase: "",',
         `        gameEnv: ${JSON.stringify(ServerEnv.gameEnvName())},`,
         `        cluster: ${JSON.stringify(ServerEnv.cluster())},`,
@@ -398,6 +398,6 @@ describe("RenderHtml environment-only render", () => {
     expect(match).not.toBeNull();
     const data = JSON.parse(match![1]);
     expect(data["@type"]).toBe("VideoGame");
-    expect(data.name).toBe("OpenFront");
+    expect(data.name).toBe("Voxa War");
   });
 });

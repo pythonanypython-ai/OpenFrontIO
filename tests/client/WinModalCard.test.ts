@@ -325,7 +325,7 @@ describe("WinModal card section", () => {
 // One "Get the look" block in the promo slot: the killer's look first, then
 // looks saved from the player panel this game, newest first, filtered against
 // what the viewer owns now. It takes the slot from Steam, Discord, tutorial
-// and skins; without a look the promo is as today.
+// and skins; without a look the retired promo stays hidden.
 describe("WinModal Get the look block", () => {
   const bg = (name: string) => ({
     type: "cardBackground",
@@ -425,14 +425,14 @@ describe("WinModal Get the look block", () => {
     expect(names(first)).toEqual(["Ada"]);
   });
 
-  it("without a look the promo is as today", async () => {
+  it("without a look the retired promo stays hidden", async () => {
     const modal = await renderModal({
       ...base,
       endCardMode: "none",
       rand: 0.4,
     });
     expect(block(modal)).toBeNull();
-    expect(promo(modal)).toBe(true);
+    expect(promo(modal)).toBe(false);
   });
 
   it("the killer's look alone takes the slot", async () => {
@@ -529,7 +529,7 @@ describe("WinModal Get the look block", () => {
     expect(items(modal, "Ada")).toEqual(["bg_a2"]);
   });
 
-  it("everything owned: no block, the promo as today", async () => {
+  it("everything owned: no block or retired promo", async () => {
     saveLook("g1", look("a", "Ada", [bg("bg_a")]));
     const modal = await renderModal({
       ...base,
@@ -538,7 +538,7 @@ describe("WinModal Get the look block", () => {
       rand: 0.4,
     });
     expect(block(modal)).toBeNull();
-    expect(promo(modal)).toBe(true);
+    expect(promo(modal)).toBe(false);
   });
 
   it("a saved look re-prices from a new catalogue, so the retry sends the new price", async () => {
@@ -621,11 +621,11 @@ describe("WinModal Get the look block", () => {
     expect(promo(modal)).toBe(false);
   });
 
-  it("no killer card and no saved look: the promo shows without waiting for /users/@me", async () => {
+  it("no killer card and no saved look: the retired promo stays hidden", async () => {
     // viewerFlares not read yet (null), but there is nothing to check.
     const modal = await renderModal({ game, endCardMode: "none", rand: 0.4 });
     expect(block(modal)).toBeNull();
-    expect(promo(modal)).toBe(true);
+    expect(promo(modal)).toBe(false);
   });
 
   it("a killer card still loading: waits, even with no saved look", async () => {

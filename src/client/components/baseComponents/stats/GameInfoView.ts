@@ -345,7 +345,7 @@ export class GameInfoView extends LitElement {
     return html`
       <div
         data-map-fallback
-        class="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(0,132,209,0.18),transparent_65%)] text-aquarius/35"
+        class="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(255,122,26,0.18),transparent_65%)] text-aquarius/35"
         aria-hidden="true"
       >
         <svg

@@ -958,7 +958,7 @@ export class LeaderboardPlayerList extends LitElement {
 
     const panel = lastDay
       ? "border-orange-400/70 shadow-[0_0_24px_rgba(251,146,60,0.25)]"
-      : "border-aquarius/40 shadow-[0_0_24px_rgba(63,169,245,0.15)]";
+      : "border-aquarius/40 shadow-[0_0_24px_rgba(255,122,26,0.15)]";
     const statusColor = lastDay ? "text-orange-400" : "text-aquarius";
     const status = lastDay
       ? translateText("ffa_rating.season_last_day")
@@ -1028,7 +1028,7 @@ export class LeaderboardPlayerList extends LitElement {
                         class="relative h-full rounded-full ${
                           lastDay
                             ? "bg-orange-400 shadow-[0_0_10px_rgba(251,146,60,0.7)]"
-                            : "bg-aquarius shadow-[0_0_10px_rgba(63,169,245,0.6)]"
+                            : "bg-aquarius shadow-[0_0_10px_rgba(255,122,26,0.6)]"
                         }"
                         style="width: ${Math.round(timing.progress * 100)}%"
                       >

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 160" role="img" aria-label="Voxa War">
+  <title>Voxa War</title>
+  <!-- Voxa War mark: hexagonal tactical shield, amber V, steel war-star -->
+  <g transform="translate(20,20)">
+    <polygon points="60,4 104,30 104,90 60,116 16,90 16,30" fill="#0F1E33" stroke="#FF7A1A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M30 38 L60 92 L90 38 L77 38 L60 72 L43 38 Z" fill="#FFB020"/>
+    <path d="M60 16 L62.6 21.4 L68.4 21.6 L63.8 25.2 L65.4 30.8 L60 27.4 L54.6 30.8 L56.2 25.2 L51.6 21.6 L57.4 21.4 Z" fill="#E8EDF2"/>
+  </g>
+  <text x="172" y="102" font-family="Overpass, Inter, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="2"><tspan fill="#E8EDF2">VOXA</tspan><tspan dx="18" fill="#FFB020">WAR</tspan></text>
+</svg>

@@ -36,7 +36,7 @@ describe("TabAttention", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     document.head.innerHTML = `<link rel="icon" type="image/svg+xml" href="${ORIGINAL_HREF}" />`;
-    document.title = "OpenFront";
+    document.title = "Voxa War";
     setHidden(false);
     enabled = true;
     attention = new TabAttention(() => enabled);
@@ -50,7 +50,7 @@ describe("TabAttention", () => {
   it("does nothing while the tab is visible", () => {
     attention.request("spawn");
     vi.advanceTimersByTime(5000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
   });
 
@@ -61,7 +61,7 @@ describe("TabAttention", () => {
     expect(iconHref()).not.toBe(ORIGINAL_HREF);
 
     vi.advanceTimersByTime(250);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
 
     vi.advanceTimersByTime(250);
@@ -78,10 +78,10 @@ describe("TabAttention", () => {
     setHidden(true);
     attention.request("spawn");
     setHidden(false);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
     vi.advanceTimersByTime(5000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
   });
 
   it("resumes when the player leaves again while still needed", () => {
@@ -94,17 +94,17 @@ describe("TabAttention", () => {
     setHidden(true);
     attention.request("spawn");
     attention.release();
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
     vi.advanceTimersByTime(5000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
   });
 
   it("gives up after two minutes", () => {
     setHidden(true);
     attention.request("spawn");
     vi.advanceTimersByTime(2 * 60 * 1000 + 500);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
   });
 
@@ -112,11 +112,11 @@ describe("TabAttention", () => {
     setHidden(true);
     attention.request("spawn");
     vi.advanceTimersByTime(2 * 60 * 1000 + 500);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     // A game tick asks again; it must stay stopped.
     attention.request("spawn");
     vi.advanceTimersByTime(5000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
   });
 
@@ -130,24 +130,24 @@ describe("TabAttention", () => {
     setHidden(true);
     expect(document.title).toBe("tab_attention.pick_spawn");
     vi.advanceTimersByTime(2 * 60 * 1000 + 500);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
   });
 
   it("still flashes for a spawn request after the starting flash timed out", () => {
     setHidden(true);
     attention.request("starting");
     vi.advanceTimersByTime(2 * 60 * 1000 + 500);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
 
     // Same kind stays ignored (no restart from repeated requests)...
     attention.request("starting");
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
 
     // ...but a different need gets its own two minutes.
     attention.request("spawn");
     expect(document.title).toBe("tab_attention.pick_spawn");
     vi.advanceTimersByTime(2 * 60 * 1000 + 500);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
   });
 
   it("gives a different kind its own two minutes when it replaces a run that is nearly over", () => {
@@ -168,7 +168,7 @@ describe("TabAttention", () => {
 
     // ...and it still ends after its own two minutes.
     vi.advanceTimersByTime(2 * 60 * 1000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
   });
 
@@ -178,7 +178,7 @@ describe("TabAttention", () => {
     vi.advanceTimersByTime(119 * 1000);
     attention.request("spawn");
     vi.advanceTimersByTime(2 * 1000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
   });
 
@@ -196,7 +196,7 @@ describe("TabAttention", () => {
     setHidden(true);
     attention.request("spawn");
     vi.advanceTimersByTime(5000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
   });
 
@@ -206,17 +206,17 @@ describe("TabAttention", () => {
     expect(document.title).toBe("tab_attention.pick_spawn");
     enabled = false;
     vi.advanceTimersByTime(250);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     expect(iconHref()).toBe(ORIGINAL_HREF);
     vi.advanceTimersByTime(5000);
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
   });
 
   it("flashes again once the setting is switched back on", () => {
     enabled = false;
     setHidden(true);
     attention.request("spawn");
-    expect(document.title).toBe("OpenFront");
+    expect(document.title).toBe("Voxa War");
     enabled = true;
     attention.request("spawn");
     expect(document.title).toBe("tab_attention.pick_spawn");

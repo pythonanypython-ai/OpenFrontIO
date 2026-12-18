@@ -18,8 +18,9 @@
   "display": "standalone",
   "dir": "auto",
   "lang": "en",
-  "name": "OpenFront.io",
-  "short_name": "OpenFront",
+  "name": "Voxa War",
+  "short_name": "Voxa War",
   "start_url": "/",
-  "id": "/"
+  "id": "/",
+  "description": "Voxa War \u2014 real-time multiplayer strategy. Expand your nation, forge alliances, and dominate the map."
 }

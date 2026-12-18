@@ -12,9 +12,11 @@ import {
 // Runs the script of the page we upload to Poki (src/client/poki/PokiWrapper.html)
 // against a fake SDK, with the game frame's messages handed straight to it.
 
-const GAME = "https://openfront.io";
+const GAME = "https://game.example.com";
 const page = readFileSync("src/client/poki/PokiWrapper.html", "utf8");
-const script = /<script>([\s\S]*?)<\/script>/i.exec(page)![1];
+const script = /<script>([\s\S]*?)<\/script>/i
+  .exec(page)![1]
+  .replace('var GAME = "";', `var GAME = "${GAME}";`);
 
 type Poki = NonNullable<Window["PokiSDK"]>;
 type Handler = (event: Partial<MessageEvent>) => void;
